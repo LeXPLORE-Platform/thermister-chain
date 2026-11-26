@@ -146,7 +146,10 @@ class TemperatureChainGeneral(GenericInstrument):
                 indices.append(i)
 
         if indices:
-            mixed_layer[indices] = pylake.mixed_layer(temp_interp[:, indices], depth_interp, s=0.2, threshold=0.001)
+            # Mixing depth: shallowest depth where the temperature differs by more than 0.05 degC from the top value (as the
+            # Murten and Hallwil moorings); a density threshold corresponds to very different temperature differences
+            # depending on the temperature (0.001 kg/m3: ~0.005 degC at 20 degC, ~0.06 degC at 5 degC)
+            mixed_layer[indices] = pylake.mixed_layer(temp_interp[:, indices], depth_interp, s=0.2, threshold=0.05, method="temperature")
             schmidt_stability[indices] = pylake.schmidt_stability(temp_interp[:, indices], depth_interp, bthA=bathymetry_area,bthD=bathymetry_depth, sal=0.2, g=9.81)
             heat_content[indices] = pylake.heat_content(temp_interp[:, indices], bthA=bathymetry_area, bthD=bathymetry_depth,depth=depth_interp, s=0.2)
             thermocline_depth[indices] = pylake.robust_thermocline(temp_interp[:, indices], depth_interp, s=0.2)

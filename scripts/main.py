@@ -61,6 +61,7 @@ def main(server=False, logs=False, remove_api_data=False):
             continue
 
         if sensor.read_data(file):
+            sensor.apply_offsets(os.path.join(repo, "notes/sensor_offsets.csv"), version)
             sensor.quality_assurance(file_path=os.path.join(repo, "notes/quality_assurance.json"),
                                      maintenance_file=os.path.join(repo, "notes/events.csv"))
             if gradients:

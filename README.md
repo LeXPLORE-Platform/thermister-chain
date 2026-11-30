@@ -100,6 +100,9 @@ The data can be found in the folder `data`. The data is structured as follows:
 - **Level 0**: Raw data collected from the different sensors.
 - **Level 1**: Data is converted to NetCDF and quality assurance is applied. Quality flag "1" indicates that the data point didn't pass the quality checks and further investigation is needed, quality flag "0" indicates that the data has passed the quality assurance check. Do not forget to apply the quality check mask when analysing the data.
 - **Level 2**: Resampled and filled. The data is downsampled to 10min resolution and some of the smaller gaps are filled with linear interpolation.
+  Mixing depth, thermocline depth, Schmidt stability and heat content are computed with the Python library "pylake" (>= 0.2.0) from
+  profiles interpolated to 1 m: the mixing depth is the shallowest depth where the temperature differs by more than 0.05 °C from the
+  top value, the thermocline depth is the centroid of the temperature change in the direction of the stratification (pylake.robust_thermocline).
 
 ## Quality assurance
 

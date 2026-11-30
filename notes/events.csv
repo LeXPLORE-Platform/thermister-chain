@@ -108,3 +108,4 @@ start;stop;parameter;depth;comments
 20260330 06:35:00;20260330 06:55:00;All;65;Sensor failure
 20260401 20:35:00;20260401 20:55:00;All;60;Sensor failure
 20260402 14:25:00;20260402 14:45:00;All;80;Sensor failure
+20260717 03:10:00;20260720 10:30:00;All;1-90;Chain frozen: constant values at all depths except 0.25 m

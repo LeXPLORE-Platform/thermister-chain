@@ -109,3 +109,15 @@ start;stop;parameter;depth;comments
 20260401 20:35:00;20260401 20:55:00;All;60;Sensor failure
 20260402 14:25:00;20260402 14:45:00;All;80;Sensor failure
 20260717 03:10:00;20260720 10:30:00;All;1-90;Chain frozen: constant values at all depths except 0.25 m
+20250320 14:05:00;20250320 14:15:00;All;16;Bad sensor value (error value 7.000 degC)
+20250320 14:05:00;20250320 14:15:00;All;90;Bad sensor value (error value 7.000 degC)
+20250514 09:25:00;20250514 09:45:00;All;90;Bad sensor value (error value 7.000 degC)
+20250901 08:00:00;20250904 15:30:00;All;1-90;Chain frozen: constant values at all depths except 0.25 m
+20250919 08:25:00;20250919 08:35:00;All;50;Bad sensor value (error value 7.000 degC)
+20251027 00:00:00;20260205 12:00:00;All;70;Sensor unreliable (deviations from 65 and 75 m)
+20260101 13:35:00;20260101 13:45:00;All;90;Bad sensor value (error value 7.000 degC)
+20260203 19:35:00;20260203 19:45:00;All;24;Bad sensor value (error value 7.000 degC)
+20260211 22:35:00;20260211 22:45:00;All;12;Bad sensor value
+20260327 08:05:00;20260327 08:15:00;All;35;Bad sensor value (error value 7.000 degC)
+20260515 03:45:00;20260515 03:55:00;All;40;Bad sensor value (29.9 degC)
+20260520 05:40:00;20260520 08:30:00;All;1-90;Chain frozen: constant values at all depths except 0.25 m

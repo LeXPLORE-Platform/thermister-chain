@@ -48,7 +48,7 @@ class TemperatureChainGeneral(GenericInstrument):
         for x in range(num_steps):
             dt1 = time_max - (x * mins * 60)
             dt2 = time_max - ((x + 1) * mins * 60)
-            decimated_time_index = np.where(np.logical_and(self.data["time"] >= dt2, self.data["time"] <= dt1))[0]
+            decimated_time_index = np.where(np.logical_and(self.data["time"] > dt2, self.data["time"] <= dt1))[0]  # half-open window (dt2, dt1]: each value in one window
             decimated_time[num_steps - 1 - x] = dt1
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", category=RuntimeWarning)

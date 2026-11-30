@@ -37,6 +37,30 @@ class TemperatureChainGeneral(GenericInstrument):
                                                             depth_grad_threshold=gradients["depth_grad_threshold"],
                                                             perc_good=gradients["perc_good"])
 
+    def apply_offsets(self, offset_file, version):
+        """Correct constant sensor offsets listed in offset_file (notes/sensor_offsets.csv): the offset is added to the
+        temperature of the given version and depth between start and end (end empty: open-ended)."""
+        if not os.path.exists(offset_file):
+            return
+        df = pd.read_csv(offset_file, sep=";", dtype={"end": str}, keep_default_na=False)
+        df = df[df["version"] == version]
+        if len(df) == 0:
+            return
+        time = np.asarray(self.data["time"], dtype=float)
+        depths = np.asarray(self.data["depth"], dtype=float)
+        temp = np.array(self.data["temp"], dtype=float)  # writable copy (pandas may return a read-only array)
+        for _, row in df.iterrows():
+            idx = np.where(np.isclose(depths, float(row["depth"])))[0]
+            if len(idx) == 0:
+                continue
+            start = datetime.strptime(row["start"], "%Y%m%d %H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+            end = datetime.strptime(row["end"], "%Y%m%d %H:%M:%S").replace(tzinfo=timezone.utc).timestamp() if row["end"] else np.inf
+            sel = (time >= start) & (time < end)
+            if sel.any():
+                temp[idx[0], sel] = temp[idx[0], sel] + float(row["offset"])
+                self.log.info("Applied offset {} degC to {} m ({} values)".format(row["offset"], row["depth"], int(sel.sum())), indent=2)
+        self.data["temp"] = temp
+
     def decimate_data(self, mins):
         self.log.info("Decimating data to {}min periods.".format(mins), indent=2)
         time_min = np.amin(self.data["time"])

@@ -109,6 +109,16 @@ The automatic quality check is controlled by the package [Envass](https://pypi.o
 ###  Events 
 
 Maintenance dates, interesting or surprising events, non identified by the quality assurance outliers are listed in the folder `notes/events.csv`.
+
+### Sensor offsets
+
+Constant sensor offsets are corrected when Level 1 is produced (before the quality assurance). They are listed in
+`notes/sensor_offsets.csv` (version, start, end (empty: open-ended), depth, offset added to the measured temperature in °C, comment).
+The offsets were determined from fully mixed conditions in the upper water column (at least 80 % of the sensors between 0.25 and
+18 m within 0.03 °C of their median): the median deviation of a sensor from the median of all sensors.
+- v3 (thermistor chain installed on 7 February 2025): the sensors at 2 m and 4 m read 0.012 °C and 0.022 °C too warm
+  (interquartile range of the deviation 0.008 and 0.006 °C; all other sensors from 6 to 14 m within 0.002 °C). Corrected with
+  -0.012 °C and -0.022 °C. These offsets are relevant for the mixed layer depth (threshold 0.05 °C).
 Check also the `notes/sensor_history.csv` (if existing)
 
 ## Collaborators
